@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mint mint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000;
+    --white: #fff;
+    --paper: #f2f3f1;
+    --mint: #a6e9cc;
+    --mint-deep: #1d6b55;
+    --mist: #b8c4c0;
+    --line: #dcdfdb;
+    --pad: clamp(20px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    background: var(--black);
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+
+  /* ---------- top bar ---------- */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 18px var(--pad);
+    font-size: 15px;
+    mix-blend-mode: difference; color: #fff;
+  }
+  .bar nav { display: flex; gap: 28px; }
+  .bar a:hover { opacity: .6; }
+  .mark { font-weight: 500; font-size: 17px; letter-spacing: -0.04em; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; height: 100svh; min-height: 560px;
+    overflow: hidden; display: grid; place-items: center;
+  }
+  #matrix { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .echo {
+    position: relative; text-align: center;
+    font-size: clamp(44px, 9.5vw, 150px);
+    line-height: 1.12; letter-spacing: -0.055em;
+    display: grid; grid-template-columns: auto auto; column-gap: .45em;
+    justify-content: center;
+  }
+  .echo span { opacity: var(--o); }
+  .echo .yr { text-align: left; }
+  .hero-foot {
+    position: absolute; left: var(--pad); right: var(--pad); bottom: 22px;
+    display: flex; justify-content: space-between; font-size: 15px; color: var(--mist);
+  }
+
+  /* ---------- orb ---------- */
+  .orb {
+    position: relative; border-radius: 50%; overflow: hidden;
+    background: #cfd8d4; isolation: isolate;
+  }
+  .orb i {
+    position: absolute; inset: -30%; border-radius: 50%;
+    filter: blur(28px);
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .orb i:nth-child(1) { background: radial-gradient(circle at 30% 35%, var(--mint) 0 28%, transparent 55%); }
+  .orb i:nth-child(2) { background: radial-gradient(circle at 70% 60%, var(--mint-deep) 0 18%, transparent 50%); animation-duration: 23s; animation-direction: alternate-reverse; }
+  .orb i:nth-child(3) { background: radial-gradient(circle at 55% 25%, #fff 0 14%, transparent 42%); animation-duration: 29s; }
+  @keyframes drift {
+    from { transform: translate(-6%, -4%) rotate(0deg) scale(1); }
+    to   { transform: translate(7%, 6%) rotate(70deg) scale(1.15); }
+  }
+
+  /* ---------- about (paper + rounded grid) ---------- */
+  .about {
+    position: relative; background: var(--paper); color: var(--black);
+    padding: clamp(90px, 14vw, 200px) var(--pad);
+    overflow: hidden;
+  }
+  .about::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='6' y='6' width='148' height='148' rx='34' fill='none' stroke='%23dcdfdb' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 160px 160px; background-position: center;
+  }
+  .about-inner {
+    position: relative; display: grid; gap: clamp(32px, 6vw, 96px);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .about p.lead {
+    font-size: clamp(30px, 4.6vw, 68px); line-height: 1.04; letter-spacing: -0.045em;
+    max-width: 16ch;
+  }
+  .about p.lead em { font-style: normal; color: #8b948f; }
+  .about .orb { width: min(100%, 420px); aspect-ratio: 1; justify-self: end; }
+  .about small { display: block; margin-top: 28px; font-size: 16px; line-height: 1.4; max-width: 38ch; color: #4d5451; letter-spacing: -0.01em; }
+
+  /* ---------- work ---------- */
+  .work { background: var(--black); padding: clamp(70px, 9vw, 130px) var(--pad); }
+  .work-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: clamp(30px, 4.6vw, 68px); letter-spacing: -0.045em; margin-bottom: clamp(28px, 4vw, 56px);
+  }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .tile {
+    position: relative; aspect-ratio: 1; overflow: hidden;
+    background: #111; display: grid; place-items: center;
+  }
+  .tile.light { background: var(--paper); color: var(--black); }
+  .tile.wide { grid-column: span 2; aspect-ratio: 2 / 1; }
+  .tile figcaption {
+    position: absolute; left: 14px; bottom: 12px; font-size: 14px;
+    opacity: 0; transition: opacity .2s;
+  }
+  .tile:hover figcaption, .tile:focus-within figcaption { opacity: 1; }
+  .tile .orb { width: 46%; aspect-ratio: 1; }
+  .tile .wash { position: absolute; inset: -20%; filter: blur(40px); }
+  .wash.a { background: radial-gradient(circle at 25% 30%, var(--mint) 0 25%, transparent 60%), radial-gradient(circle at 80% 75%, var(--mint-deep) 0 22%, transparent 55%), #e9efec; }
+  .wash.b { background: radial-gradient(circle at 70% 30%, #fff 0 18%, transparent 50%), radial-gradient(circle at 30% 80%, var(--mint) 0 30%, transparent 62%), #6f8c82; }
+  .tile svg { width: 52%; height: 52%; }
+  .tile .word { font-size: clamp(20px, 3vw, 44px); font-weight: 500; letter-spacing: -0.05em; position: relative; }
+  .card {
+    position: relative; background: #fff; color: #000; border-radius: 14px;
+    width: 52%; padding: 8% 6%; text-align: center; font-size: clamp(11px, 1.1vw, 15px);
+    box-shadow: 0 20px 60px rgba(13, 60, 46, .18);
+  }
+
+  /* ---------- contact ---------- */
+  .contact {
+    background: var(--mint); color: var(--black);
+    padding: clamp(80px, 12vw, 170px) var(--pad) 28px;
+  }
+  .contact a.mail {
+    display: block; font-size: clamp(34px, 8.6vw, 140px);
+    letter-spacing: -0.06em; line-height: 1;
+  }
+  .contact a.mail:hover { color: var(--mint-deep); }
+  .contact footer {
+    display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    margin-top: clamp(60px, 9vw, 130px); font-size: 15px;
+  }
+
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .about-inner { grid-template-columns: 1fr; }
+    .about .orb { justify-self: start; width: 60%; }
+    .tile figcaption { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orb i { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="#top">mint mint</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="mint mint">
+    <canvas id="matrix" aria-hidden="true"></canvas>
+    <h1 class="echo" aria-label="mint mint, selected work 2026">
+      <span style="--o:.1" aria-hidden="true">mint mint</span><span class="yr" style="--o:.1" aria-hidden="true">’26</span>
+      <span style="--o:.28" aria-hidden="true">mint mint</span><span class="yr" style="--o:.28" aria-hidden="true">’26</span>
+      <span style="--o:1">mint mint</span><span class="yr" style="--o:1">’26</span>
+      <span style="--o:.28" aria-hidden="true">mint mint</span><span class="yr" style="--o:.28" aria-hidden="true">’26</span>
+      <span style="--o:.1" aria-hidden="true">mint mint</span><span class="yr" style="--o:.1" aria-hidden="true">’26</span>
+    </h1>
+    <div class="hero-foot"><span>Switzerland</span><a href="#work">Selected work</a></div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div>
+        <p class="lead">mint mint makes <em>[what you make]</em> for <em>[who you make it for]</em>.</p>
+        <small>[Two or three plain sentences about the studio: what you do, how you work, who is behind it.]</small>
+      </div>
+      <div class="orb" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="work-head"><h2 style="font-weight:400;font-size:inherit">Selected work</h2><span>’26</span></div>
+    <div class="grid">
+      <figure class="tile wide"><div class="wash a"></div><div class="card">[Project one]</div><figcaption style="color:#000">Project one</figcaption></figure>
+      <figure class="tile"><div class="orb"><i></i><i></i><i></i></div><figcaption>Project two</figcaption></figure>
+      <figure class="tile light">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#000" stroke-width=".7" aria-hidden="true">
+          <ellipse cx="50" cy="26" rx="34" ry="9"/><ellipse cx="50" cy="38" rx="34" ry="9"/><ellipse cx="50" cy="50" rx="34" ry="9"/><ellipse cx="50" cy="62" rx="34" ry="9"/><ellipse cx="50" cy="74" rx="34" ry="9"/>
+        </svg>
+        <figcaption>Project three</figcaption>
+      </figure>
+      <figure class="tile light"><span class="word">mint mint</span><figcaption>Identity</figcaption></figure>
+      <figure class="tile"><canvas class="mini" aria-hidden="true" style="width:100%;height:100%"></canvas><figcaption>Project four</figcaption></figure>
+      <figure class="tile wide"><div class="wash b"></div><span class="word" style="color:#000">[Project five]</span><figcaption style="color:#000">Project five</figcaption></figure>
+      <figure class="tile light">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#000" stroke-width=".7" aria-hidden="true">
+          <circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="18"/><circle cx="50" cy="50" r="8" fill="#000"/>
+        </svg>
+        <figcaption>Project six</figcaption>
+      </figure>
+      <figure class="tile" style="background:var(--mint)"><span class="word" style="color:#000">’26</span><figcaption style="color:#000">Project seven</figcaption></figure>
+      <figure class="tile"><div class="orb" style="width:70%"><i></i><i></i><i></i></div><figcaption>Project eight</figcaption></figure>
+      <figure class="tile light"><div class="card" style="box-shadow:none;border:1px solid var(--line)">[Project nine]</div><figcaption>Project nine</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <a class="mail" href="mailto:hello@mintmint.ch">hello@mintmint.ch</a>
+    <footer><span>mint mint</span><span>mintmint.ch</span><span>© 2026</span></footer>
+  </section>
+</main>
+
+<script>
+// Dash matrix: sparse, mirrored left/right, a few cells flicker.
+function matrix(canvas, opts) {
+  const ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cells = [], w = 0, h = 0;
+  function build() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cells = [];
+    const gx = opts.gx, gy = opts.gy, cols = Math.ceil(w / gx / 2), rows = Math.ceil(h / gy);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const d = Math.hypot(c / cols, (r / rows - .5) * 2);
+      if (Math.random() > opts.density * (1.15 - d * .7)) continue;
+      const len = Math.random() < .3 ? gx * .75 : gx * .22;
+      const a = .25 + Math.random() * .6, ph = Math.random() * 6.28;
+      for (const s of [-1, 1]) cells.push({ x: w / 2 + s * (c + .5) * gx, y: (r + .5) * gy, len, a, ph });
+    }
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#fff';
+    for (const c of cells) {
+      ctx.globalAlpha = c.a * (still ? 1 : .55 + .45 * Math.sin(t / 900 + c.ph));
+      ctx.fillRect(c.x - c.len / 2, c.y - 1, c.len, 2);
+    }
+    if (!still) requestAnimationFrame(draw);
+  }
+  build(); draw(0);
+  addEventListener('resize', () => { build(); if (still) draw(0); });
+}
+matrix(document.getElementById('matrix'), { gx: 26, gy: 22, density: .16 });
+document.querySelectorAll('canvas.mini').forEach(c => matrix(c, { gx: 14, gy: 12, density: .3 }));
+</script>
+</body>
+</html>
